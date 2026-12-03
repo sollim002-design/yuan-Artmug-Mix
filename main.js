@@ -120,3 +120,26 @@
     if(copied){el('copy-status').textContent='복사했어요! 아트머그 문의하기에 붙여 넣어 주세요.';el('copy').focus();}
     else{selectOutput();el('copy-status').textContent='자동 복사가 지원되지 않아 내용을 선택해 두었어요. Ctrl+C 또는 ⌘C로 복사해 주세요.';}
   });})();
+
+(function connectArtmugFrame() {
+  if (window.parent === window || !document.referrer) return;
+  const origin = new URL(document.referrer).origin;
+  if (!['https://artmug.kr', 'https://www.artmug.kr', 'https://m.artmug.kr'].includes(origin)) return;
+  const content = document.getElementById('yuan-mix-v4');
+  function reportHeight() {
+    window.parent.postMessage({ type: 'yuan-mix-height', height: Math.ceil(content.getBoundingClientRect().height) }, origin);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(reportHeight).observe(content);
+  window.addEventListener('load', reportHeight);
+  window.addEventListener('resize', reportHeight);
+  window.addEventListener('message', function (event) {
+    if (event.origin === origin && event.source === window.parent && event.data === 'yuan-mix-measure') reportHeight();
+  });
+  reportHeight();
+  content.addEventListener('click', function (event) {
+    if (!event.target.closest('a[href="#yuan-mix-v4-request"]')) return;
+    event.preventDefault();
+    const section = document.getElementById('yuan-mix-v4-request');
+    window.parent.postMessage({ type: 'yuan-mix-scroll', offset: Math.round(section.getBoundingClientRect().top + window.scrollY) }, origin);
+  });
+})();
