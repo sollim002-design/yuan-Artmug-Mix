@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  background: #f8f2f3;
+}
+
+@font-face {
+  font-family:'YuanRound';
+  src:url('https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundR.woff2') format('woff2');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+
+@font-face {
+  font-family:'YuanRound';
+  src:url('https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundB.woff2') format('woff2');
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+
+@font-face {
+  font-family:'YuanRound';
+  src:url('https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundEB.woff2') format('woff2');
+  font-weight:800;
+  font-style:normal;
+  font-display:swap;
+}
+
+#yuan-mix-v4, #yuan-mix-v4 * {
+  box-sizing:border-box;
+  font-family:'YuanRound' !important;
+}
+
+#yuan-mix-v4 p, #yuan-mix-v4 h1, #yuan-mix-v4 h2, #yuan-mix-v4 h3, #yuan-mix-v4 div, #yuan-mix-v4 span, #yuan-mix-v4 section, #yuan-mix-v4 header, #yuan-mix-v4 footer, #yuan-mix-v4 label, #yuan-mix-v4 ul, #yuan-mix-v4 li {
+  float:none;
+}
+
+#yuan-mix-v4 h1, #yuan-mix-v4 h2, #yuan-mix-v4 h3, #yuan-mix-v4 strong {
+  font-weight:700;
+}
+
+#yuan-mix-v4 p, #yuan-mix-v4 li, #yuan-mix-v4 label {
+  text-align:inherit;
+}
+
+#yuan-mix-v4 ul {
+  display:block;
+  list-style:disc outside;
+}
+
+#yuan-mix-v4 li {
+  display:list-item;
+  list-style:disc outside;
+  font-size:14px;
+  line-height:1.9;
+}
+
+#yuan-mix-v4 button, #yuan-mix-v4 input, #yuan-mix-v4 select {
+  float:none;
+  max-width:100%;
+  height:auto;
+  font-family:inherit;
+  letter-spacing:normal;
+  text-transform:none;
+}
+
+#yuan-mix-v4 button {
+  display:inline-block;
+  margin:0;
+}
+
+#yuan-mix-v4 input, #yuan-mix-v4 select {
+  text-align:left;
+}
+
+#yuan-mix-v4 a {
+  float:none;
+}
+
+#yuan-mix-v4 summary {
+  display:list-item;
+}
+
+#yuan-mix-v4 button:focus-visible, #yuan-mix-v4 input:focus-visible, #yuan-mix-v4 select:focus-visible, #yuan-mix-v4 a:focus-visible, #yuan-mix-v4 [tabindex]:focus-visible, #yuan-mix-v4 [contenteditable]:focus-visible {
+  outline:3px solid #BA8392;
+  outline-offset:3px;
+}
+
+@media (max-width:760px) {
+  #yuan-mix-v4 {
+    width:100vw !important;
+    max-width:100%;
+  }
+  #yuan-mix-v4 > div {
+    margin:0 !important;
+    padding:12px 10px 24px !important;
+  }
+  #yuan-mix-v4 section {
+    padding:24px 18px !important;
+  }
+}
+
+#yuan-mix-v4-carousel iframe {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
