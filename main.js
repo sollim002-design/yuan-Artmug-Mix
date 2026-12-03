@@ -3,6 +3,12 @@
   var root = document.getElementById('yuan-mix-v4');
   if (!root || root.__yuanReady) return;
   root.__yuanReady = true;
+  root.addEventListener('click', function (event) {
+    const link = event.target.closest('a[href="#yuan-mix-v4-refund-policy"]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const policy = document.getElementById('yuan-mix-v4-refund-policy');
+    if (policy) policy.open = true;
+  });
   /* 실제 음원 및 유튜브 링크는 이 CONFIG에 추가하세요. */
   var CONFIG = {"sampleAudio": ["", "", "", ""], "youtube": []};
   function el(key) { return root.querySelector('#yuan-mix-v4-' + key); }
@@ -137,9 +143,11 @@
   });
   reportHeight();
   content.addEventListener('click', function (event) {
-    if (!event.target.closest('a[href="#yuan-mix-v4-request"]')) return;
+    const link = event.target.closest('a[href="#yuan-mix-v4-request"], a[href="#yuan-mix-calculator"], a[href="#yuan-mix-v4-refund-policy"]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const section = document.getElementById(link.getAttribute('href').slice(1));
+    if (!section) return;
     event.preventDefault();
-    const section = document.getElementById('yuan-mix-v4-request');
     window.parent.postMessage({ type: 'yuan-mix-scroll', offset: Math.round(section.getBoundingClientRect().top + window.scrollY) }, origin);
   });
 })();

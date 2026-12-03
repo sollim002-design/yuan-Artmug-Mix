@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>유안 믹스 | 72시간 마감 최저가 믹스</title>
-  <link rel="stylesheet" href="./styles.css">
-    <script src="./main.js?v=284ace9" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261203-calculator">
+  <script src="./main.js?v=20261203-refund-policy" defer></script>
+  <script src="./calculator.js?v=20261203" defer></script>
 </head>
 <body>
   <div id="yuan-mix-v4" lang="ko" style="box-sizing: border-box; width: 100%; background: rgb(248, 242, 243); line-height: 1.8; overflow-wrap: break-word; text-align: left; font-family: YuanRound; color: rgb(61, 45, 50);">
@@ -190,8 +191,18 @@
             </div>
             <div id="yuan-mix-v4-refund" style="margin-top:24px;padding-top:21px;border-top:1px solid #D8BFC3;">
               <p style="margin:0 0 11px;font-size:15px;font-weight:700;color:#906764;">⑨ 환불 규정 동의 <span style="font-size:12px;font-weight:700;">(필수)</span></p><label for="yuan-mix-v4-refund-consent" style="display:block;font-size:14px;font-weight:700;">환불 규정을 읽었으며 이에 동의하십니까?</label>
-              <p id="yuan-mix-v4-refund-help" style="font-size:12px;color:#75646A;margin:8px 0;">페이지 아래의 <a href="https://artmug.kr/index.php?channel=view&amp;uid=62258" target="_blank" rel="noopener"><strong>작가의 환불 정책</strong></a>과 <a href="https://artmug.kr/index.php?channel=doc_guide2" target="_blank" rel="noopener noreferrer" style="color:#906764;text-decoration:underline;">아트머그 환불 규정</a>을 결제 전에 확인해 주세요.<br>동의하시면 <strong>동의합니다.</strong>를 마침표까지 직접 입력해 주세요.</p><input id="yuan-mix-v4-refund-consent" type="text" required="" aria-required="true" aria-describedby="yuan-mix-v4-refund-help" autocomplete="off" spellcheck="false" maxlength="30" placeholder="동의합니다." style="display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid #D8BFC3;border-radius:12px;padding:12px 13px;background:#FFFFFF;color:#3D2D32;font:inherit;font-size:15px;line-height:1.5;margin-top:7px;"></div>
+              <p id="yuan-mix-v4-refund-help" style="font-size:12px;color:#75646A;margin:8px 0;"><a href="#yuan-mix-v4-refund-policy" style="color:#906764;text-decoration:underline;"><strong>작가의 환불 정책</strong></a>과 <a href="https://artmug.kr/index.php?channel=doc_guide2" target="_blank" rel="noopener noreferrer" style="color:#906764;text-decoration:underline;">아트머그 환불 규정</a>을 결제 전에 확인해 주세요.<br>동의하시면 <strong>동의합니다.</strong>를 마침표까지 직접 입력해 주세요.</p>
+              <details id="yuan-mix-v4-refund-policy" style="margin:12px 0;padding:14px 16px;border:1px solid #D8BFC3;border-radius:12px;background:#FFFFFF;font-size:13px;color:#3D2D32;">
+                <summary style="cursor:pointer;font-weight:700;color:#79525C;">작가의 환불 정책</summary>
+                <div style="margin-top:12px;line-height:1.9;">
+                  <p style="margin:0 0 10px;"><strong>[풀 패키지]</strong><br>진행 전: 견적•파일 확인 비용 제외 환불<br>튠 착수 후: 견적•파일 확인, 튠 정가 비용 제외 환불<br>믹스 착수 후: 환불 불가</p>
+                  <p style="margin:0 0 10px;"><strong>[그 외]</strong><br>진행 전: 100% 환불<br>착수 후: 환불 불가</p>
+                  <p style="margin:0;">환불을 받을 경우, 작업물은 공개 또는 사용이 불가능합니다.<br>단순 불만족으로 인한 환불은 불가능합니다.</p>
+                </div>
+              </details>
+              <input id="yuan-mix-v4-refund-consent" type="text" required="" aria-required="true" aria-describedby="yuan-mix-v4-refund-help" autocomplete="off" spellcheck="false" maxlength="30" placeholder="동의합니다." style="display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid #D8BFC3;border-radius:12px;padding:12px 13px;background:#FFFFFF;color:#3D2D32;font:inherit;font-size:15px;line-height:1.5;margin-top:7px;"></div>
           </div>
+          <a id="yuan-mix-v4-estimate-link" href="#yuan-mix-calculator" style="display:block;box-sizing:border-box;margin-top:18px;border:1px solid #906764;border-radius:12px;padding:12px 18px;background:#FFF8F8;color:#79525C;font-size:15px;font-weight:700;line-height:1.5;text-align:center;text-decoration:none;">미리 금액 계산해보기</a>
           <div style="font-size: 15px; margin-top: 18px;"><button id="yuan-mix-v4-copy" type="button" style="box-sizing:border-box;border:0;border-radius:12px;padding:12px 18px;background:#906764;color:#FFFFFF;font:inherit;font-weight:700;font-size:15px;cursor:pointer;line-height:1.5;width:100%;">신청 내용 복사하기</button>
             <p id="yuan-mix-v4-copy-status" role="status" aria-live="polite" style="margin:9px 0 0;min-height:22px;font-size:13px;color:#79525C;"></p>
           </div>
@@ -302,6 +313,48 @@
           <details style="font-size:12px;color:#75646A;margin-top:12px;"><summary style="cursor:pointer;">이용 범위 금액 계산 기준</summary>
             <p style="margin:8px 0 0;">기본 상품 + 길이·트랙·정밀 튠 옵션에 이용 범위 배율을 적용한 뒤 100원 단위로 올림해요. 급행·추가 수정·녹음 교체 비용은 그 뒤에 더해요.</p>
           </details>
+        </section>
+        <section id="yuan-mix-calculator" aria-labelledby="yuan-calc-heading" class="yuan-calc-section">
+          <p class="yuan-calc-eyebrow">ESTIMATE</p>
+          <h2 id="yuan-calc-heading">미리 계산해 보세요</h2>
+          <p class="yuan-calc-intro">원하는 상품과 옵션을 고르면 예상 견적을 바로 확인할 수 있어요.</p>
+          <div id="yuan-calc-controls" hidden>
+            <fieldset class="yuan-calc-group">
+              <legend>어떤 작업이 필요하신가요?</legend>
+              <div class="yuan-calc-choices" id="yuan-calc-services"></div>
+              <div class="yuan-calc-choices" id="yuan-calc-lengths"></div>
+            </fieldset>
+            <fieldset class="yuan-calc-group">
+              <legend>이용 범위</legend>
+              <div class="yuan-calc-choices yuan-calc-scopes" id="yuan-calc-scopes"></div>
+            </fieldset>
+            <fieldset class="yuan-calc-group">
+              <legend>추가 옵션</legend>
+              <div class="yuan-calc-field"><label for="yuan-calc-tune">추가 튠<small>30초 단위 · 1개당 3,000원</small></label><input id="yuan-calc-tune" data-calc-input="tune" type="number" min="0" max="10000" step="1" value="0"></div>
+              <div class="yuan-calc-field" id="yuan-calc-overlength-row"><label for="yuan-calc-overlength">완곡 길이 초과<small>3분 30초 초과분 · 30초 단위 · 1개당 3,000원<br>추가 튠과 별도예요.</small></label><input id="yuan-calc-overlength" data-calc-input="overlength" type="number" min="0" max="10000" step="1" value="0"></div>
+              <div class="yuan-calc-field"><label for="yuan-calc-precision">정밀 튠<small>곡 길이가 아닌 추가 작업 시간이에요.</small></label><select id="yuan-calc-precision" data-calc-input="precision"><option value="0">선택 안 함</option><option value="1">15분 · 5,000원</option><option value="2">30분 · 9,000원</option><option value="3">60분 · 17,000원</option></select></div>
+              <div class="yuan-calc-field"><label for="yuan-calc-rush">빠른 마감<small>당일 급행은 오후 6시 이전 파일 확인·입금 필수</small></label><select id="yuan-calc-rush" data-calc-input="rush"><option value="0">기본 72시간</option><option value="1">24시간 · 5,000원</option><option value="2">당일 · 15,000원</option></select></div>
+              <div class="yuan-calc-field"><label for="yuan-calc-credit">크레딧 표기 면제<small>기본 상품의 50% · 최소 5,000원</small></label><input id="yuan-calc-credit" data-calc-input="credit" type="checkbox"></div>
+              <div class="yuan-calc-field"><label for="yuan-calc-portfolio">포트폴리오 비공개<small>기본 상품의 75% · 최소 5,000원<br>표기 면제와 함께 선택하면 기본 상품의 100% · 최소 7,000원</small></label><input id="yuan-calc-portfolio" data-calc-input="portfolio" type="checkbox"></div>
+              <div class="yuan-calc-field"><label for="yuan-calc-discountType">이벤트 할인<small>안내받은 할인이 있을 때만 입력해 주세요.</small></label><select id="yuan-calc-discountType" data-calc-input="discountType"><option value="0">정률 할인 (%)</option><option value="1">정액 할인 (원)</option></select></div>
+              <div class="yuan-calc-field"><label for="yuan-calc-discount" id="yuan-calc-discount-label">할인율 (%)</label><input id="yuan-calc-discount" data-calc-input="discount" type="number" min="0" max="100" step="1" value="0"></div>
+            </fieldset>
+            <fieldset class="yuan-calc-group">
+              <legend>추가 견적</legend>
+              <div class="yuan-calc-field"><label for="yuan-calc-revision">수정 요청 항목 수<small>7개까지 포함 · 이후 7개 단위로 3,000원</small></label><input id="yuan-calc-revision" data-calc-input="revision" type="number" min="0" max="10000" step="1" value="0"></div>
+              <div class="yuan-calc-field"><label for="yuan-calc-replace">녹음본 교체 구간 (초)<small>기본 2,000원 + 10초당 1,500원<br>10초 단위 올림 · 0초는 미선택</small></label><input id="yuan-calc-replace" data-calc-input="replace" type="number" min="0" max="10000" step="1" value="0"></div>
+              <p class="yuan-calc-help">듀엣·합창과 추가 트랙은 별도 상담 후 견적을 안내해요.</p>
+            </fieldset>
+            <div class="yuan-calc-result" aria-labelledby="yuan-calc-result-heading">
+              <h3 id="yuan-calc-result-heading">예상 견적</h3>
+              <output id="yuan-calc-total" aria-live="polite" aria-atomic="true"></output>
+              <div id="yuan-calc-breakdown"></div>
+              <p id="yuan-calc-replacement-notice" class="yuan-calc-notice" hidden>녹음본 교체비가 신규 의뢰 금액 이상이에요. 아트머그 안내에 따라 신규 의뢰로 변경되므로, 최종 금액은 상담 후 확인해 주세요.</p>
+              <p class="yuan-calc-notice">신청서와 파일 확인 후 최종 금액을 확정해요. 검토비 2,000원은 제작비에 포함되며, 먼저 결제한 경우 잔금에서 차감돼요. 급행 가능 여부는 일정 확인이 필요해요.</p>
+              <a href="#yuan-mix-v4-request" class="yuan-calc-action">신청서 작성하기</a>
+            </div>
+          </div>
+          <noscript><p>계산기를 사용하려면 브라우저에서 JavaScript를 허용해 주세요. 위 가격 안내로 확인하거나 문의해 주세요.</p></noscript>
         </section>
         <footer style="font-size: 15px; padding: 29px 18px 10px; text-align: center;">
           <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#79525C;">궁금한 건 편하게 문의해 주세요!</p><a href="#yuan-mix-v4-request" style="font-size:13px;color:#906764;text-decoration:underline;">신청서로 돌아가기 ↑<br></a>
